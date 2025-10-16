@@ -86,7 +86,14 @@ public class GUI extends JFrame {
 		btnNewButton.setFont(new Font("Tahoma", Font.BOLD | Font.ITALIC, 14));
 		btnNewButton.setBackground(new Color(204, 255, 153));
 		btnNewButton.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {	
+			public void actionPerformed(ActionEvent e) {
+				if (i < arrcanciones.size()) {
+					canciones actual = arrcanciones.get(i);
+					lblNomcan.setText(actual.getNombreCan());
+					txtArtistaQueLa.setText(actual.getLetra());
+				    lblcan.setIcon(actual.getImagenCan());
+					i++;
+				}
 			}
 		
 		});
@@ -99,6 +106,18 @@ public class GUI extends JFrame {
 		btnCancinAnterior.setBackground(new Color(204, 255, 153));
 		btnCancinAnterior.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				if (i > 0) {
+					
+					i--;
+					 canciones actual = arrcanciones.get(i);
+					 lblNomcan.setText(actual.getNombreCan());
+					 txtArtistaQueLa.setText(actual.getLetra());
+					lblcan.setIcon(actual.getImagenCan());
+				 } else {
+				JOptionPane.showMessageDialog(null, "Ya estás en la primera canción");
+					
+				 }
+				
 			
 			}
 		});
